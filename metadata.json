@@ -1,0 +1,6 @@
+{
+  "name": "Claim Check",
+  "description": "Verified lost-and-found platform that protects private identifying details behind structured ownership checks and QR handover codes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

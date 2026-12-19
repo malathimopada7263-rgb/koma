@@ -1,0 +1,541 @@
+import { AppState } from '../types/claimCheck';
+
+const daysAgoDate = (days: number): string => {
+  const d = new Date();
+  d.setDate(d.getDate() - days);
+  return d.toISOString().slice(0, 10);
+};
+
+const hoursAgoIso = (hours: number): string => {
+  const d = new Date();
+  d.setHours(d.getHours() - hours);
+  return d.toISOString();
+};
+
+export const INITIAL_APP_STATE: AppState = {
+  activeUserId: 'user-maya',
+  viewerZoneId: 'central-library',
+  profiles: [
+    {
+      id: 'user-maya',
+      name: 'Maya Chen',
+      roleLabel: 'Library Coordinator',
+      initials: 'MC',
+      memberSince: '2025-09-14',
+    },
+    {
+      id: 'user-devon',
+      name: 'Devon Brooks',
+      roleLabel: 'Commuter Member',
+      initials: 'DB',
+      memberSince: '2025-11-02',
+    },
+    {
+      id: 'user-priya',
+      name: 'Priya Nair',
+      roleLabel: 'Research Fellow',
+      initials: 'PN',
+      memberSince: '2026-01-19',
+    },
+    {
+      id: 'user-sam',
+      name: 'Sam Torres',
+      roleLabel: 'Guest Member',
+      initials: 'ST',
+      memberSince: '2026-12-16',
+    },
+  ],
+  items: [
+    {
+      id: 'item-headphones',
+      type: 'found',
+      title: 'Matte black over-ear wireless headphones',
+      category: 'Electronics',
+      color: 'Black',
+      locationZoneId: 'central-library',
+      dateOccurred: daysAgoDate(2),
+      createdAt: hoursAgoIso(44),
+      publicDescription:
+        'Left on a study table inside Central Library. Exterior case and brand markings are intentionally omitted from this public listing.',
+      imageUrl: '/src/assets/images/item_headphones_desk_1797661268159.jpg',
+      blurPublicImage: false,
+      status: 'claim_pending',
+      reporterId: 'user-maya',
+      reporterName: 'Maya Chen',
+      privateVault: {
+        exactSpot: '3rd floor quiet reading room, north window table #7',
+        hiddenIdentifyingDetails:
+          'Small white compass sticker inside the left ear cup hinge; Bluetooth pairing name is "Devon-Studio". Serial ends in 492K.',
+        referenceNote: 'Desk intake bin #L-14',
+        questions: [
+          {
+            id: 'q-hp-1',
+            prompt: 'What Bluetooth device name appears when these headphones pair?',
+            sensitivity: 'high',
+            expectedAnswer: 'Devon-Studio',
+          },
+          {
+            id: 'q-hp-2',
+            prompt: 'Describe any mark or sticker hidden on the inside hinge.',
+            sensitivity: 'high',
+            expectedAnswer: 'small white compass sticker left hinge',
+          },
+          {
+            id: 'q-hp-3',
+            prompt: 'Which floor and area of Central Library were they left in?',
+            sensitivity: 'standard',
+            expectedAnswer: '3rd floor quiet reading room north window',
+          },
+        ],
+      },
+    },
+    {
+      id: 'item-wallet',
+      type: 'found',
+      title: 'Dark brown bifold leather wallet',
+      category: 'Bags & Wallets',
+      color: 'Brown',
+      locationZoneId: 'student-union',
+      dateOccurred: daysAgoDate(1),
+      createdAt: hoursAgoIso(22),
+      publicDescription:
+        'Closed leather wallet handed in at Civic Union Hall. Photo is blurred for privacy and no cards, IDs, or cash amounts are listed.',
+      imageUrl: '/src/assets/images/item_leather_wallet_1797661267120.jpg',
+      blurPublicImage: true,
+      status: 'open',
+      reporterId: 'user-maya',
+      reporterName: 'Maya Chen',
+      privateVault: {
+        exactSpot: 'Lower level dining bench beside the east stairwell',
+        hiddenIdentifyingDetails:
+          'Contains a green transit pass ending in 8841, a coffee shop punch card with 6 stamps, and an embossed monogram "K.L." inside the billfold.',
+        referenceNote: 'Secured locker #S-03',
+        questions: [
+          {
+            id: 'q-wl-1',
+            prompt: 'What initials or embossing appear inside the billfold?',
+            sensitivity: 'high',
+            expectedAnswer: 'K.L. KL',
+          },
+          {
+            id: 'q-wl-2',
+            prompt: 'Name two non-ID items (passes, cards, or receipts) tucked inside.',
+            sensitivity: 'standard',
+            expectedAnswer: 'green transit pass 8841 coffee punch card',
+          },
+        ],
+      },
+    },
+    {
+      id: 'item-keys',
+      type: 'found',
+      title: 'Two silver keys on a dark green woven lanyard',
+      category: 'Keys & Access',
+      color: 'Green',
+      locationZoneId: 'north-transit',
+      dateOccurred: daysAgoDate(1),
+      createdAt: hoursAgoIso(18),
+      publicDescription:
+        'Picked up near the concourse seating at North Transit Hub. Key teeth cuts and attached tags are kept private.',
+      imageUrl: '/src/assets/images/item_brass_keys_1797661266151.jpg',
+      blurPublicImage: false,
+      status: 'open',
+      reporterId: 'user-priya',
+      reporterName: 'Priya Nair',
+      privateVault: {
+        exactSpot: 'Platform 2 southbound bench beneath arrival board',
+        hiddenIdentifyingDetails:
+          'The plastic clip on the lanyard has a small notch and carries a tiny brass luggage tag stamped with apartment unit #4B.',
+        referenceNote: 'Held at East Lab front office',
+        questions: [
+          {
+            id: 'q-ky-1',
+            prompt: 'What text or number is printed on the hidden tag attached near the clasp?',
+            sensitivity: 'high',
+            expectedAnswer: '4B unit 4B brass tag',
+          },
+          {
+            id: 'q-ky-2',
+            prompt: 'Which platform or side of North Transit Hub were you standing near?',
+            sensitivity: 'standard',
+            expectedAnswer: 'Platform 2 southbound bench',
+          },
+        ],
+      },
+    },
+    {
+      id: 'item-backpack',
+      type: 'found',
+      title: 'Charcoal canvas commuter backpack',
+      category: 'Bags & Wallets',
+      color: 'Charcoal',
+      locationZoneId: 'science-hall',
+      dateOccurred: daysAgoDate(3),
+      createdAt: hoursAgoIso(68),
+      publicDescription:
+        'Structured canvas backpack found zipped shut at Science & Lab Pavilion. Contents are sealed and undisclosed.',
+      imageUrl: '/src/assets/images/item_canvas_backpack_1797661265295.jpg',
+      blurPublicImage: false,
+      status: 'approved',
+      reporterId: 'user-maya',
+      reporterName: 'Maya Chen',
+      approvedClaimId: 'claim-backpack-priya',
+      privateVault: {
+        exactSpot: 'Lobby bench outside Lecture Hall 102',
+        hiddenIdentifyingDetails:
+          'Front zipper pocket holds a navy graph-paper notebook labeled "Botany Survey" and a silver USB drive on a red cord.',
+        referenceNote: 'Hold shelf #B-09',
+        questions: [
+          {
+            id: 'q-bp-1',
+            prompt: 'What is written on the cover of the notebook in the front pocket?',
+            sensitivity: 'high',
+            expectedAnswer: 'Botany Survey navy graph notebook',
+          },
+          {
+            id: 'q-bp-2',
+            prompt: 'What color cord is attached to the small accessory inside?',
+            sensitivity: 'standard',
+            expectedAnswer: 'red cord silver USB',
+          },
+        ],
+      },
+    },
+    {
+      id: 'item-bottle',
+      type: 'found',
+      title: 'Matte slate blue insulated water bottle',
+      category: 'Drinkware',
+      color: 'Blue',
+      locationZoneId: 'main-quad',
+      dateOccurred: daysAgoDate(2),
+      createdAt: hoursAgoIso(36),
+      publicDescription:
+        'Left on a bench in the Botanical Courtyard after midday. Any underside initials or stickers are intentionally hidden.',
+      imageUrl: '/src/assets/images/item_steel_bottle_1797661268189.jpg',
+      blurPublicImage: false,
+      status: 'open',
+      reporterId: 'user-devon',
+      reporterName: 'Devon Brooks',
+      privateVault: {
+        exactSpot: 'West stone planter bench near the glasshouse entrance',
+        hiddenIdentifyingDetails:
+          'Bottom rim has permanent black marker initials "M.C." and a faint circular dent next to the hinge.',
+        referenceNote: 'Atrium desk cubby 4',
+        questions: [
+          {
+            id: 'q-bt-1',
+            prompt: 'What initials or mark are written on the bottom of the bottle?',
+            sensitivity: 'high',
+            expectedAnswer: 'M.C. MC',
+          },
+          {
+            id: 'q-bt-2',
+            prompt: 'Where is the most noticeable scuff or dent on the bottle?',
+            sensitivity: 'standard',
+            expectedAnswer: 'bottom rim near hinge circular dent',
+          },
+        ],
+      },
+    },
+    {
+      id: 'item-glasses',
+      type: 'found',
+      title: 'Tortoiseshell eyeglasses with gray fabric case',
+      category: 'Eyewear',
+      color: 'Tortoiseshell',
+      locationZoneId: 'west-garage',
+      dateOccurred: daysAgoDate(5),
+      createdAt: hoursAgoIso(118),
+      publicDescription:
+        'Folded frames beside a closed matte gray hardshell case found at West Parking Garage. Prescription details hidden.',
+      imageUrl: '/src/assets/images/item_tortoise_glasses_1797661268608.jpg',
+      blurPublicImage: false,
+      status: 'closed',
+      reporterId: 'user-maya',
+      reporterName: 'Maya Chen',
+      approvedClaimId: 'claim-glasses-devon',
+      receipt: {
+        claimId: 'claim-glasses-devon',
+        itemId: 'item-glasses',
+        handoverCode: '719-304',
+        handoverLocation: 'Main circulation desk (Level 1)',
+        handedOverBy: 'Maya Chen',
+        receivedBy: 'Devon Brooks',
+        completedAt: hoursAgoIso(52),
+        method: 'qr_scan',
+        checklist: {
+          itemInspected: true,
+          codeVerified: true,
+          safeLocationConfirmed: true,
+        },
+      },
+      privateVault: {
+        exactSpot: 'Level 2 elevator vestibule shelf',
+        hiddenIdentifyingDetails:
+          'Microfiber cloth inside is mustard yellow from an optical studio on Pine St; left temple tip shows light bite wear.',
+        referenceNote: 'Archived log #C-22',
+        questions: [
+          {
+            id: 'q-gl-1',
+            prompt: 'What color cleaning cloth is tucked inside the case?',
+            sensitivity: 'high',
+            expectedAnswer: 'mustard yellow',
+          },
+          {
+            id: 'q-gl-2',
+            prompt: 'Which side of the frame has a subtle wear mark?',
+            sensitivity: 'standard',
+            expectedAnswer: 'left temple tip',
+          },
+        ],
+      },
+    },
+    // Lost reports to power live Match Suggestions
+    {
+      id: 'item-lost-headphones',
+      type: 'lost',
+      title: 'Lost black wireless over-ear headphones',
+      category: 'Electronics',
+      color: 'Black',
+      locationZoneId: 'central-library',
+      dateOccurred: daysAgoDate(2),
+      createdAt: hoursAgoIso(40),
+      publicDescription:
+        'Misplaced my black wireless headphones after studying late at Central Library. Can confirm Bluetooth pairing name and hidden mark privately.',
+      status: 'open',
+      reporterId: 'user-devon',
+      reporterName: 'Devon Brooks',
+      privateVault: {
+        exactSpot: 'Upper floor reading area near natural window light',
+        hiddenIdentifyingDetails: 'Pairs as Devon-Studio; white compass sticker under left ear cup.',
+        questions: [],
+      },
+    },
+    {
+      id: 'item-lost-keys',
+      type: 'lost',
+      title: 'Missing house keys with green fabric lanyard',
+      category: 'Keys & Access',
+      color: 'Green',
+      locationZoneId: 'north-transit',
+      dateOccurred: daysAgoDate(2),
+      createdAt: hoursAgoIso(30),
+      publicDescription:
+        'Two silver house keys clipped to a dark green lanyard, likely dropped waiting for the southbound train at North Transit Hub.',
+      status: 'open',
+      reporterId: 'user-maya',
+      reporterName: 'Maya Chen',
+      privateVault: {
+        exactSpot: 'Near southbound seating board on platform 2',
+        hiddenIdentifyingDetails: 'Brass luggage tag stamped #4B.',
+        questions: [],
+      },
+    },
+    {
+      id: 'item-lost-bottle',
+      type: 'lost',
+      title: 'Blue insulated steel bottle left outdoors',
+      category: 'Drinkware',
+      color: 'Blue',
+      locationZoneId: 'main-quad',
+      dateOccurred: daysAgoDate(3),
+      createdAt: hoursAgoIso(50),
+      publicDescription:
+        'Left my slate blue stainless bottle somewhere in the Botanical Courtyard after lunch.',
+      status: 'open',
+      reporterId: 'user-priya',
+      reporterName: 'Priya Nair',
+      privateVault: {
+        exactSpot: 'Stone bench beside the courtyard glasshouse',
+        hiddenIdentifyingDetails: 'Small initials on base rim and circular dent.',
+        questions: [],
+      },
+    },
+  ],
+  claims: [
+    {
+      id: 'claim-hp-devon',
+      itemId: 'item-headphones',
+      claimantId: 'user-devon',
+      claimantName: 'Devon Brooks',
+      linkedLostItemId: 'item-lost-headphones',
+      submittedAt: hoursAgoIso(14),
+      updatedAt: hoursAgoIso(14),
+      status: 'pending',
+      answers: [
+        {
+          questionId: 'q-hp-1',
+          questionPrompt: 'What Bluetooth device name appears when these headphones pair?',
+          answer: 'Devon-Studio',
+        },
+        {
+          questionId: 'q-hp-2',
+          questionPrompt: 'Describe any mark or sticker hidden on the inside hinge.',
+          answer: 'There is a small white compass sticker tucked inside the left hinge.',
+        },
+        {
+          questionId: 'q-hp-3',
+          questionPrompt: 'Which floor and area of Central Library were they left in?',
+          answer: '3rd floor quiet reading room near the north windows.',
+        },
+      ],
+      proofNote:
+        'I filed a matching lost report right after getting home and can show the paired device entry on my phone in person.',
+      preferredHandoverTime: 'Tomorrow, 12:30 PM – 2:00 PM',
+      alignmentScore: 98,
+      flags: [],
+    },
+    {
+      id: 'claim-hp-sam',
+      itemId: 'item-headphones',
+      claimantId: 'user-sam',
+      claimantName: 'Sam Torres',
+      submittedAt: hoursAgoIso(4),
+      updatedAt: hoursAgoIso(4),
+      status: 'pending',
+      answers: [
+        {
+          questionId: 'q-hp-1',
+          questionPrompt: 'What Bluetooth device name appears when these headphones pair?',
+          answer: 'Not sure I forgot the name',
+        },
+        {
+          questionId: 'q-hp-2',
+          questionPrompt: 'Describe any mark or sticker hidden on the inside hinge.',
+          answer: 'No sticker looks like mine',
+        },
+        {
+          questionId: 'q-hp-3',
+          questionPrompt: 'Which floor and area of Central Library were they left in?',
+          answer: 'Main lobby',
+        },
+      ],
+      proofNote: "It's mine please return as soon as possible.",
+      preferredHandoverTime: 'Today anytime',
+      alignmentScore: 6,
+      flags: [
+        {
+          id: 'flag-seed-1',
+          code: 'low_alignment',
+          label: 'Low answer match',
+          reason: 'Only 6% keyword overlap with the sealed verification answers.',
+          severity: 'high',
+          source: 'auto',
+          createdAt: hoursAgoIso(4),
+        },
+        {
+          id: 'flag-seed-2',
+          code: 'generic_answer',
+          label: 'Vague or template response',
+          reason: 'Contains generic wording ("not sure") instead of specific item traits.',
+          severity: 'medium',
+          source: 'auto',
+          createdAt: hoursAgoIso(4),
+        },
+        {
+          id: 'flag-seed-3',
+          code: 'conflicting_claim',
+          label: 'Stronger competing claim',
+          reason: 'Another active claim on this item has significantly higher answer overlap (98%).',
+          severity: 'medium',
+          source: 'auto',
+          createdAt: hoursAgoIso(4),
+        },
+      ],
+    },
+    {
+      id: 'claim-sam-wallet-recent',
+      itemId: 'item-wallet',
+      claimantId: 'user-sam',
+      claimantName: 'Sam Torres',
+      submittedAt: hoursAgoIso(6),
+      updatedAt: hoursAgoIso(6),
+      status: 'rejected',
+      answers: [
+        {
+          questionId: 'q-wl-1',
+          questionPrompt: 'What initials or embossing appear inside the billfold?',
+          answer: 'None',
+        },
+        {
+          questionId: 'q-wl-2',
+          questionPrompt: 'Name two non-ID items (passes, cards, or receipts) tucked inside.',
+          answer: 'Just cash and cards',
+        },
+      ],
+      proofNote: 'Lost a brown wallet yesterday.',
+      preferredHandoverTime: 'Tonight',
+      finderNote: 'Verification details did not match the sealed contents inside the wallet.',
+      alignmentScore: 4,
+      flags: [
+        {
+          id: 'flag-seed-4',
+          code: 'low_alignment',
+          label: 'Low answer match',
+          reason: 'Only 4% keyword overlap with the sealed verification answers.',
+          severity: 'high',
+          source: 'auto',
+          createdAt: hoursAgoIso(6),
+        },
+      ],
+    },
+    {
+      id: 'claim-backpack-priya',
+      itemId: 'item-backpack',
+      claimantId: 'user-priya',
+      claimantName: 'Priya Nair',
+      submittedAt: hoursAgoIso(48),
+      updatedAt: hoursAgoIso(20),
+      status: 'approved',
+      answers: [
+        {
+          questionId: 'q-bp-1',
+          questionPrompt: 'What is written on the cover of the notebook in the front pocket?',
+          answer: 'Botany Survey on a navy graph-paper notebook',
+        },
+        {
+          questionId: 'q-bp-2',
+          questionPrompt: 'What color cord is attached to the small accessory inside?',
+          answer: 'A red cord on a silver USB drive',
+        },
+      ],
+      proofNote: 'I attended the morning lecture in room 102 and can bring my lab badge.',
+      preferredHandoverTime: 'Today, 4:00 PM at Atrium concierge counter',
+      finderNote: 'Both sealed answers match. Bring this QR pass to complete pickup.',
+      alignmentScore: 100,
+      flags: [],
+      handoverCode: '482-917',
+      handoverToken: 'CC-HANDOVER:item-backpack:claim-backpack-priya:482-917',
+      approvedAt: hoursAgoIso(20),
+    },
+    {
+      id: 'claim-glasses-devon',
+      itemId: 'item-glasses',
+      claimantId: 'user-devon',
+      claimantName: 'Devon Brooks',
+      submittedAt: hoursAgoIso(92),
+      updatedAt: hoursAgoIso(52),
+      status: 'closed',
+      answers: [
+        {
+          questionId: 'q-gl-1',
+          questionPrompt: 'What color cleaning cloth is tucked inside the case?',
+          answer: 'Mustard yellow microfiber cloth',
+        },
+        {
+          questionId: 'q-gl-2',
+          questionPrompt: 'Which side of the frame has a subtle wear mark?',
+          answer: 'Left temple tip has light wear',
+        },
+      ],
+      proofNote: 'Verified prescription frames in person during pickup.',
+      preferredHandoverTime: 'Picked up at circulation desk',
+      alignmentScore: 100,
+      flags: [],
+      handoverCode: '719-304',
+      handoverToken: 'CC-HANDOVER:item-glasses:claim-glasses-devon:719-304',
+      approvedAt: hoursAgoIso(70),
+    },
+  ],
+};
